@@ -1,0 +1,101 @@
+/* ============ Tokens — alpenglow / high-altitude ============ */
+:root {
+  --bg: #12161B;
+  --surface: #1A2029;
+  --surface-raised: #202834;
+  --stone: #2C3541;
+  --line: #313B47;
+
+  --paper: #F3EFE6;
+
+  --ink: #F3F1EA;
+  --ink-soft: #B8C0C8;
+  --muted: #7C8790;
+
+  --amber: #E8875A;
+  --amber-soft: #F2B79B;
+  --glacier: #6FA8B5;
+  --glacier-soft: #A9CBD1;
+
+  --font-display: 'Big Shoulders Display', sans-serif;
+  --font-body: 'Work Sans', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+
+  --container: 1180px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font: inherit; cursor: pointer; border: none; background: none; }
+ul { list-style: none; margin: 0; padding: 0; }
+h1, h2, h3, p { margin: 0; }
+
+::selection { background: var(--amber); color: #12161B; }
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+
+.container {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.mono { font-family: var(--font-mono); }
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--amber);
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+.tag::before {
+  content: '';
+  width: 18px;
+  height: 1px;
+  background: var(--amber);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.02em;
+  padding: 15px 26px;
+  border: 1px solid var(--line);
+  color: var(--ink);
+  transition: border-color .2s ease, background .2s ease, color .2s ease;
+}
+.btn:hover { border-color: var(--amber); color: var(--amber); }
+.btn-primary {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: #14171A;
+  font-weight: 500;
+}
+.btn-primary:hover { background: var(--amber-soft); border-color: var(--amber-soft); color: #14171A; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
